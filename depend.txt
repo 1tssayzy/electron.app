@@ -1,0 +1,28 @@
+
+main.js
+│   ├── Використовує BrowserWindow для створення:
+│   │       ├── index.html (головне вікно)
+│   │       ├── work1.html (дочірнє вікно Work1)
+│   │       └── work2.html (дочірнє вікно Work2)
+│   │
+│   ├── Обробляє події ipcMain:
+│   │       └── отримує повідомлення від work1.html / work2.html
+│   │          і пересилає їх у index.html
+│   │
+│   └── Використовує preload.js
+│           └── через contextBridge надає API (setTitle, onUpdateText)
+│
+preload.js
+│   └── Залежить від ipcRenderer
+│       └── передає функції у вікна (work1.html, work2.html, index.html)
+│
+index.html
+│   └── Використовує window.electronAPI.onUpdateText
+│       └── отримує текст від main.js
+│
+work1.html
+│   └── Використовує window.electronAPI.setTitle
+│       └── надсилає дані у main.js
+│
+work2.html
+    └── Аналогічно work1.html, надсилає дані у main.js

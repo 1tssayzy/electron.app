@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Start working</h1>
+  <div id="result"></div>
+
+  <script>
+    window.electronAPI.onUpdateText((value) => {
+      document.getElementById('result').innerText = value;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work2</title>
+</head>
+<body>
+    <div>Select range</div>
+    <h2>from 0 to 100</h2>
+    
+    <input
+    type="range"
+    id="work2-range"
+    name="range"
+    min="0"
+    max="100"
+    value="0"
+    step="1" />
+    <p>Value: <output id="value"></output></p>
+    <button id="send-value">Так</button>
+    <button id="cancel">Вiдмiна</button>
+</body>
+<script>
+    const btnSend = document.getElementById('send-value')
+    const input = document.getElementById('work2-range')
+    const cancel = document.getElementById('cancel')
+    const value = document.querySelector("#value")
+
+    value.text = input.value
+   input.addEventListener('input', (event)=>{
+       value.textContent = event.target.value;
+   })
+    btnSend.addEventListener('click',()=>{
+        window.electronAPI.setTitle(input.value);
+    })
+    cancel.addEventListener('click',()=>{
+        input.value = ''
+        window.electronAPI.setTitle(input.value);
+        value.textContent = 50;
+    })
+</script>
+</html>

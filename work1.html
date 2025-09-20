@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Work1</title>
+</head>
+<body>
+  <h2>Input text</h2>
+  <input id="text" type="text">
+  <button id="send">Так</button>
+  <button id="cancel">Вiдмiна</button>
+
+
+  <script>
+    const input = document.getElementById('text');
+    const btn = document.getElementById('send');
+    const cancel = document.getElementById('cancel')
+
+    btn.addEventListener('click', () => {
+      window.electronAPI.setTitle(input.value);
+    });
+    cancel.addEventListener('click',() => {
+        input.value = ''
+        window.electronAPI.setTitle(input.value);
+    })
+  </script>
+</body>
+</html>
